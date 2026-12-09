@@ -1,0 +1,6 @@
+{
+  "name": "OVERDRIVE: Tactical Duel Arena",
+  "description": "Asymmetric tactical card-dice dueler with rigged dice, face-down contingencies, action heat, and blind call mind-games in a sunlit isometric RPG arena.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

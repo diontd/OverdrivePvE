@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'Space Mono', ui-monospace, monospace;
+
+    /* Hand-painted watercolor & fine sepia-ink tokens */
+    --ink-deep: #2c211b;
+    --ink-mid: #5a463b;
+    --ink-soft: #856f60;
+    --parchment-light: #faf5e9;
+    --parchment-mid: #f2e8d5;
+    --parchment-warm: #e8dbc2;
+    --wc-attack: #d45b47;
+    --wc-guard: #4a89b8;
+    --wc-trick: #8352b2;
+    --wc-gold: #c9902e;
+    --wc-jade: #3f916c;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    background-color: #f4ecdc;
+    color: #2c211b;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 60, 'WONK' 1;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Legibility halos for sunlit watercolor backgrounds */
+.text-ink-halo {
+  text-shadow:
+    0 1px 0 rgba(250, 245, 233, 0.92),
+    0 0 8px rgba(250, 245, 233, 0.85);
+}
+
+.text-stroke-sm {
+  text-shadow: 0 1px 3px rgba(34, 22, 16, 0.82), 0 0 8px rgba(34, 22, 16, 0.45);
+}
+
+.text-stroke-lg {
+  text-shadow: 0 2px 6px rgba(34, 22, 16, 0.92), 0 0 14px rgba(34, 22, 16, 0.62);
+}
+
+/* Bespoke hand-inked parchment surfaces (anti-AI-slop, zero generic obsidian glass) */
+.parchment-card {
+  background: linear-gradient(180deg, #fcf8ee 0%, #f3e8d4 100%);
+  border: 1.5px solid rgba(74, 58, 49, 0.48);
+  box-shadow:
+    0 10px 26px rgba(58, 41, 30, 0.16),
+    inset 0 0 0 3px rgba(252, 248, 238, 0.65),
+    inset 0 0 0 4px rgba(90, 70, 59, 0.16);
+}
+
+.parchment-card-soft {
+  background: rgba(250, 245, 233, 0.91);
+  border: 1.5px solid rgba(74, 58, 49, 0.42);
+  box-shadow:
+    0 6px 18px rgba(58, 41, 30, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+/* Hand-crafted double-pointed sepia scroll ribbon */
+.ink-scroll-ribbon {
+  background: linear-gradient(180deg, #fbf6ea 0%, #ede0c6 100%);
+  border: 1.5px solid #4a3a31;
+  box-shadow:
+    0 4px 10px rgba(58, 41, 30, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Watercolor wax-seal shadow */
+.seal-shadow {
+  box-shadow:
+    0 6px 14px rgba(58, 41, 30, 0.22),
+    0 2px 4px rgba(58, 41, 30, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55);
+}
+
+.seal-shadow-pressed {
+  box-shadow:
+    0 2px 6px rgba(58, 41, 30, 0.22),
+    inset 0 2px 5px rgba(58, 41, 30, 0.18);
+}
+
+/* Legacy aliases mapped smoothly to parchment so any shared callsite stays cohesive */
+.panel-obsidian {
+  background: linear-gradient(180deg, #fcf8ee 0%, #f1e5ce 100%);
+  border: 1.5px solid rgba(74, 58, 49, 0.52);
+  box-shadow:
+    0 14px 32px rgba(50, 35, 24, 0.24),
+    inset 0 0 0 3px rgba(252, 248, 238, 0.65),
+    inset 0 0 0 4px rgba(90, 70, 59, 0.16);
+}
+
+.panel-obsidian-soft {
+  background: rgba(250, 245, 233, 0.92);
+  border: 1.5px solid rgba(74, 58, 49, 0.42);
+  box-shadow: 0 6px 16px rgba(50, 35, 24, 0.16);
+}
+
+.brutal-shadow {
+  box-shadow: 0 8px 20px rgba(54, 38, 26, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.brutal-shadow-sm {
+  box-shadow: 0 4px 10px rgba(54, 38, 26, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* ---- Damage / Impact Floating Pop ---- */
+@keyframes float-damage {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.62) rotate(-4deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -20px) scale(1.22) rotate(2deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(-50%, -30px) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -62px) scale(0.94);
+  }
+}
+
+.animate-float-damage {
+  animation: float-damage 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---- Multi-Layer Living Character Idle Animations ---- */
+@keyframes hero-idle-player {
+  0%, 100% {
+    transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
+  }
+  28% {
+    transform: translateY(-4px) scaleX(0.992) scaleY(1.018) rotate(-0.8deg);
+  }
+  58% {
+    transform: translateY(-1.5px) scaleX(1.008) scaleY(0.994) rotate(0.6deg);
+  }
+  82% {
+    transform: translateY(-3px) scaleX(0.996) scaleY(1.012) rotate(-0.4deg);
+  }
+}
+
+@keyframes hero-idle-enemy {
+  0%, 100% {
+    transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
+  }
+  32% {
+    transform: translateY(-4.5px) scaleX(0.99) scaleY(1.02) rotate(0.9deg);
+  }
+  64% {
+    transform: translateY(-1px) scaleX(1.01) scaleY(0.992) rotate(-0.6deg);
+  }
+}
+
+.animate-hero-idle-player {
+  transform-origin: bottom center;
+  animation: hero-idle-player 3.2s ease-in-out infinite;
+}
+
+.animate-hero-idle-enemy {
+  transform-origin: bottom center;
+  animation: hero-idle-enemy 3.6s ease-in-out infinite;
+  animation-delay: -1.1s;
+}
+
+@keyframes fighter-breathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-3.5px) scale(1.016);
+  }
+}
+
+.animate-fighter-breathe {
+  transform-origin: bottom center;
+  animation: fighter-breathe 2.8s ease-in-out infinite;
+}
+
+/* Floating crystal & ambient rune motes */
+@keyframes crystal-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+.animate-crystal-float {
+  animation: crystal-float 3.4s ease-in-out infinite;
+}
+
+@keyframes aura-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+.animate-aura-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aura-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.15);
+  }
+}
+
+.animate-ember-rise {
+  animation: ember-rise 2.4s ease-out infinite;
+}
+
+@keyframes orbit-gentle {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-gentle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-gentle 14s linear infinite;
+}
+
+/* Visual Consequence Preview Animations */
+@keyframes hp-preview-pulse {
+  0%, 100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+.animate-hp-preview-pulse {
+  animation: hp-preview-pulse 0.68s ease-in-out infinite;
+}
+
+@keyframes cue-dash-flow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+.animate-cue-dash-flow {
+  animation: cue-dash-flow 0.9s linear infinite;
+}
+
+@keyframes cue-siphon-reverse {
+  to {
+    stroke-dashoffset: 44;
+  }
+}
+
+.animate-cue-siphon-reverse {
+  animation: cue-siphon-reverse 0.85s linear infinite;
+}
+
+@keyframes sanctuary-drift {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.055) translate3d(-0.5%, -0.35%, 0);
+  }
+}
+
+.animate-sanctuary-drift {
+  animation: sanctuary-drift 20s ease-in-out infinite;
+}
+
+@keyframes last-stand-pulse {
+  0%, 100% {
+    opacity: 0.68;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-last-stand {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: last-stand-pulse 1.05s ease-in-out infinite;
+}
+
+@keyframes ring-march {
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+
+.animate-ring-march {
+  animation: ring-march 1.8s linear infinite;
+}
+
+@keyframes cutin-streaks {
+  0% {
+    transform: translateX(-8%);
+  }
+  100% {
+    transform: translateX(8%);
+  }
+}
+
+.animate-cutin-streaks {
+  animation: cutin-streaks 0.48s linear infinite;
+}
+
+@keyframes impact-flash-burst {
+  0% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-impact-flash {
+  animation: impact-flash-burst 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-idle-player,
+  .animate-hero-idle-enemy,
+  .animate-fighter-breathe,
+  .animate-crystal-float,
+  .animate-aura-pulse,
+  .animate-ember-rise,
+  .animate-orbit-gentle,
+  .animate-hp-preview-pulse,
+  .animate-cue-dash-flow,
+  .animate-cue-siphon-reverse,
+  .animate-sanctuary-drift,
+  .animate-last-stand,
+  .animate-ring-march,
+  .animate-cutin-streaks,
+  .animate-impact-flash {
+    animation: none;
+  }
+}
